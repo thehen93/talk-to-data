@@ -1,0 +1,33 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - ./backend:/app/backend
+      - ./frontend:/app/frontend
+    restart: unless-stopped
+    depends_on:
+      chatdb:
+        condition: service_healthy
+
+  chatdb:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: tfes_chat
+      POSTGRES_USER: tfes
+      POSTGRES_PASSWORD: tfeschat
+    volumes:
+      - chatdb_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tfes -d tfes_chat"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  chatdb_data:
