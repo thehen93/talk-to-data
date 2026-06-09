@@ -11,7 +11,6 @@ def _build_url(raw: str) -> str:
         if raw.startswith(prefix):
             return "mysql+aiomysql://" + raw[len(prefix):]
     return raw
-# The code _build_url is unneccessary since we have the format that is required
 
 
 def get_engine():

@@ -17,3 +17,6 @@ server/node_modules/
 
 # Docker
 *.log
+
+# Local assistant config
+.claude/
